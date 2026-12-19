@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Arch Studio · Despatx d'arquitectura tècnica</title>
+<meta name="description" content="Despatx d'arquitectura tècnica i edificació: models 3D amb fotogrametria, amidaments, pressupostos i estudis de reforma. Projecte acadèmic fictici de l'EPS-UdL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='460 115 280 250'%3E%3Cpath fill='%23F2A900' d='M468 180L600 123L732 180L600 237Z'/%3E%3Cpath fill='%232E6A96' d='M468 240L530 213L600 243L670 213L732 240L600 297Z'/%3E%3Cpath fill='%23132F4C' d='M468 300L530 273L600 303L670 273L732 300L600 357Z'/%3E%3C/svg%3E">
+<style>
+/* ============ PALETA: canvieu aquests colors pels del vostre logotip ============ */
+:root{
+  --ink:#132F4C;        /* blau marí del logotip: text i fons fosc */
+  --paper:#E8EDF2;      /* gris blavós del logotip: fons de la pàgina */
+  --panel:#FFFFFF;
+  --brand:#2E6A96;      /* blau mitjà del logotip */
+  --brand-dark:#1E4B6E;
+  --accent:#F2A900;     /* groc del logotip, usar-lo poc */
+  --muted:#47596B;
+  --line:#C9D3DD;
+  --radius:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.65}
+img,iframe{max-width:100%}
+a{color:var(--brand)}
+a:hover{color:var(--brand-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+
+/* Capçalera */
+header.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;border-bottom:3px solid var(--accent)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:.7rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.brand svg{width:40px;height:40px;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:0;padding:0;list-style:none}
+nav a{color:#fff;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff;border-bottom-color:var(--accent)}
+
+/* Inici */
+.hero{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
+.hero .mesh{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.hero .wrap{position:relative;padding-block:clamp(3rem,9vw,6.5rem)}
+.hero svg.logo{width:clamp(96px,18vw,150px);height:auto;margin-bottom:1.2rem}
+.hero h1{margin:0 0 .6rem;font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.05;letter-spacing:-.02em}
+.hero p.lead{max-width:34rem;margin:0 0 1.6rem;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;padding:.75rem 1.3rem;border-radius:var(--radius);text-decoration:none}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:.5rem}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* Seccions */
+#serveis,#equip{background:var(--panel)}
+section{padding-block:clamp(2.5rem,7vw,4.5rem);scroll-margin-top:4.5rem}
+section h2{margin:0 0 1.5rem;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;letter-spacing:-.01em}
+section h3{margin:0 0 .4rem;font-size:1.2rem}
+.intro{max-width:42rem;color:var(--muted);margin:0 0 2rem}
+
+/* Serveis: llista amb línies, no targetes */
+.serveis{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 2.5rem}
+.serveis li{padding:1.1rem 0;border-top:2px solid var(--ink)}
+.serveis p{margin:.2rem 0 0;color:var(--muted)}
+
+/* Projectes */
+.projecte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.5rem 2.5rem;align-items:start;padding-block:2rem;border-top:1px solid var(--line)}
+.viewer{position:relative;aspect-ratio:4/3;background:var(--ink);border-radius:var(--radius);overflow:hidden}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dades{margin:1rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
+.dades li{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .8rem;font-size:.95rem}
+.dades b{display:block;font-size:1.15rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem}
+.parell{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:.5rem;background:repeating-linear-gradient(45deg,#E7EBEF,#E7EBEF 10px,#DCE2E8 10px,#DCE2E8 20px);color:var(--muted);font-size:.85rem;border-radius:4px}
+.parell img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:.7rem}
+.notebooks{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0;padding:0;list-style:none}
+.notebooks a{display:inline-block;border:2px solid var(--brand);border-radius:var(--radius);padding:.5rem 1rem;text-decoration:none;font-weight:600}
+.notebooks a:hover{background:var(--brand);color:#fff}
+
+/* Equip */
+.equip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2rem 3rem}
+.persona{border-top:2px solid var(--ink);padding-top:1rem}
+.persona .foto{width:92px;height:92px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:1.6rem;color:var(--muted);margin-bottom:.8rem}
+.persona ul{padding-left:1.1rem;margin:.5rem 0 1rem}
+.persona .enllacos a{margin-right:1rem}
+
+/* Contacte i peu */
+#contacte{background:var(--ink);color:#fff}
+#contacte a{color:var(--accent)}
+#contacte p{max-width:36rem;color:#D6DEE7}
+.correu{display:inline-block;margin-top:.3rem;font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700;word-break:break-all}
+footer{background:#0B141D;color:#AEB9C5;font-size:.9rem;padding-block:1.3rem}
+footer a{color:#D6DEE7}
+
+@media (max-width:560px){
+  .btn.alt{margin:.6rem 0 0}
+  .parell{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inici">Salta al contingut</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inici" aria-label="Model Arch Studio, inici">
+      <!-- Logotip petit: podeu canviar aquest SVG per <img src="logo.png" alt="Logotip" width="38" height="38"> -->
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#E8EDF2" stroke="#2E6A96" stroke-width="3"/><g transform="translate(-64 4.4) scale(.19)"><path d="M468 180L600 123L732 180L600 237Z" fill="#F2A900"/><path d="M468 240L530 213L600 243L670 213L732 240L600 297Z" fill="#2E6A96"/><path d="M468 300L530 273L600 303L670 273L732 300L600 357Z" fill="#132F4C"/></g></svg>
+      <span>Model Arch Studio</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#inici">Inici</a></li>
+        <li><a href="#projectes">Projectes</a></li>
+        <li><a href="#equip">Equip</a></li>
+        <li><a href="#contacte">Contacte</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inici">
+  <svg class="mesh" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#2E6A96" stroke-width="1">
+      <path d="M0 300L120 220 240 290 360 200 480 270 600 190 720 260 800 210"/>
+      <path d="M0 360L140 300 260 350 380 290 500 340 620 280 740 330 800 300"/>
+      <path d="M0 240L100 160 220 230 340 140 460 210 580 130 700 200 800 150"/>
+      <path d="M120 220L100 160M120 220L140 300M240 290L220 230M240 290L260 350M360 200L340 140M360 200L380 290M480 270L460 210M480 270L500 340M600 190L580 130M600 190L620 280M720 260L700 200M720 260L740 330"/>
+      <path d="M100 160L240 290M220 230L360 200M340 140L480 270M460 210L600 190M580 130L720 260M140 300L240 290M260 350L360 200M380 290L480 270M500 340L600 190M620 280L720 260"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <!-- Logotip gran: podeu canviar aquest SVG per <img class="logo" src="logo.png" alt="Logotip"> -->
+    <svg class="logo" viewBox="460 115 280 250" role="img" aria-label="Logotip de Model Arch Studio"><path d="M468 180L600 123L732 180L600 237Z" fill="#F2A900"/><path d="M468 240L530 213L600 243L670 213L732 240L600 297Z" fill="#2E6A96"/><path d="M468 300L530 273L600 303L670 273L732 300L600 357Z" fill="#132F4C"/></svg>
+    <h1>Model Arch Studio</h1>
+    <p class="lead">Despatx d'arquitectura tècnica. Convertim unes quantes fotos de mòbil en models 3D mesurables, amidaments i pressupostos.</p>
+    <a class="btn" href="#projectes">Veure els projectes</a>
+    <a class="btn alt" href="#contacte">Escriure'ns</a>
+  </div>
+</div>
+
+<section id="serveis" aria-labelledby="t-serveis">
+  <div class="wrap">
+    <h2 id="t-serveis">Serveis</h2>
+    <p class="intro">Treballem amb fotogrametria, dades i criteri tècnic. Cada model porta l'error de mesura documentat.</p>
+    <ul class="serveis">
+      <li><h3>Aixecament 3D d'elements constructius</h3><p>Model mesurable d'un pilar, una escala o un banc, amb superfícies i volums.</p></li>
+      <li><h3>Aixecament 3D d'espais interiors</h3><p>Superfície de terra i parets i volum d'una habitació, una aula o una oficina.</p></li>
+      <li><h3>Pressupostos i amidaments</h3><p>Les mesures del model es converteixen en partides valorades.</p></li>
+      <li><h3>Estudis previs de reforma</h3><p>Propostes visuals amb IA, amb cost i viabilitat constructiva avaluats.</p></li>
+      <li><h3>Informes de dades</h3><p>Dades pròpies i obertes per donar context tècnic a cada decisió.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="projectes" aria-labelledby="t-projectes">
+  <div class="wrap">
+    <h2 id="t-projectes">Projectes</h2>
+    <p class="intro">Dos encàrrecs reals de l'assignatura d'Informàtica (GATE, EPS-UdL, curs 2026-27), resolts amb fotogrametria, Python i IA.</p>
+
+    <article class="projecte" aria-labelledby="p1">
+      <div>
+        <div class="viewer">
+          <!-- Substituïu ID_DEL_MODEL_EXTERIOR per l'identificador de la URL del vostre model a Sketchfab -->
+          <iframe title="Model 3D del banc de fusta" src="https://sketchfab.com/models/ID_DEL_MODEL_EXTERIOR/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <ul class="dades">
+          <li><b>237</b>fotos</li>
+          <li><b>224.484</b>triangles</li>
+          <li><b>[x] %</b>error de validació</li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="p1">Encàrrec exterior: banc de fusta</h3>
+        <p><b>Pregunta del client:</b> quant material hi ha en aquest banc i quant costaria refer-lo o protegir-lo?</p>
+        <p>Model fotogramètric amb Agisoft Metashape, escalat amb una cinta mètrica i validat amb tres mesures reals. A Python hem calculat la superfície, el volum i el cost de la fusta i del tractament protector. <b>Resultat:</b> [superfície] m², [volum] m³, [cost] €.</p>
+      </div>
+    </article>
+
+    <article class="projecte" aria-labelledby="p2">
+      <div>
+        <div class="viewer">
+          <!-- Substituïu ID_DEL_MODEL_INTERIOR per l'identificador del model a Sketchfab -->
+          <iframe title="Model 3D de l'espai interior" src="https://sketchfab.com/models/ID_DEL_MODEL_INTERIOR/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <ul class="dades">
+          <li><b>[n]</b>fotos</li>
+          <li><b>[x] m²</b>terra</li>
+          <li><b>[y] m³</b>volum</li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="p2">Encàrrec interior: [nom de l'espai]</h3>
+        <p><b>Pregunta del client:</b> com es podria reformar aquest espai i quant costaria?</p>
+        <p>Model 3D de l'espai, mesures validades i tres propostes de reforma generades amb IA a partir de vistes del model. Per a cada proposta n'hem calculat el cost aproximat i n'hem revisat els errors.</p>
+      </div>
+    </article>
+
+    <h3 style="margin-top:2.5rem">Propostes de reforma amb IA</h3>
+    <p class="intro">Original contra proposta. Sota cada parell, el cost, la viabilitat i els errors que ha comès la IA.</p>
+    <div class="galeria">
+      <!-- Per a cada figura, substituïu els .ph per: <img src="img/original-1.jpg" alt="Descripció"> -->
+      <figure>
+        <div class="parell"><div class="ph">Original<br>img/original-1.jpg</div><div class="ph">Proposta 1<br>img/proposta-1.jpg</div></div>
+        <figcaption><b>[Títol].</b> Cost: [x] €. Viabilitat: [alta/mitja/baixa]. Errors de la IA: [...]</figcaption>
+      </figure>
+      <figure>
+        <div class="parell"><div class="ph">Original<br>img/original-2.jpg</div><div class="ph">Proposta 2<br>img/proposta-2.jpg</div></div>
+        <figcaption><b>[Títol].</b> Cost: [x] €. Viabilitat: [alta/mitja/baixa]. Errors de la IA: [...]</figcaption>
+      </figure>
+      <figure>
+        <div class="parell"><div class="ph">Original<br>img/original-3.jpg</div><div class="ph">Proposta 3<br>img/proposta-3.jpg</div></div>
+        <figcaption><b>[Títol].</b> Cost: [x] €. Viabilitat: [alta/mitja/baixa]. Errors de la IA: [...]</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:2.5rem">Notebooks de Google Colab</h3>
+    <ul class="notebooks">
+      <li><a href="https://colab.research.google.com/drive/ID_NOTEBOOK_TCO" target="_blank" rel="noopener">Equipament i TCO</a></li>
+      <li><a href="https://colab.research.google.com/drive/19ZBexLjUzhDhIf6NOZqhVm4qWHRh25zK" target="_blank" rel="noopener">Encàrrec exterior (banc)</a></li>
+      <li><a href="https://colab.research.google.com/drive/ID_NOTEBOOK_INTERIOR" target="_blank" rel="noopener">Encàrrec interior</a></li>
+      <li><a href="https://colab.research.google.com/drive/ID_NOTEBOOK_DADES" target="_blank" rel="noopener">Anàlisi de dades</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="equip" aria-labelledby="t-equip">
+  <div class="wrap">
+    <h2 id="t-equip">Equip</h2>
+    <p class="intro">Dues persones, estudiants del Grau en Arquitectura Tècnica i Edificació de l'EPS-UdL. Totes dues participem en totes les fases.</p>
+    <div class="equip">
+      <div class="persona">
+        <div class="foto" aria-hidden="true">N1</div>
+        <h3>[Nom Cognom 1]</h3>
+        <p>[Una frase sobre el rol: per exemple, captura i processament fotogramètric i càlcul amb Python.]</p>
+        <ul>
+          <li>Fotogrametria amb Agisoft Metashape</li>
+          <li>Python i Google Colab</li>
+          <li>Anàlisi i visualització de dades</li>
+        </ul>
+        <p class="enllacos"><a href="cv/cv-1.html">CV</a><a href="https://www.linkedin.com/in/ENLLAC-1" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div class="persona">
+        <div class="foto" aria-hidden="true">N2</div>
+        <h3>[Nom Cognom 2]</h3>
+        <p>[Una frase sobre el rol: per exemple, pressupostos, amidaments i ciberseguretat.]</p>
+        <ul>
+          <li>Pressupostos i amidaments</li>
+          <li>BIM i CAD</li>
+          <li>Ciberseguretat i protecció de dades</li>
+        </ul>
+        <p class="enllacos"><a href="cv/cv-2.html">CV</a><a href="https://www.linkedin.com/in/ENLLAC-2" target="_blank" rel="noopener">LinkedIn</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacte" aria-labelledby="t-contacte">
+  <div class="wrap">
+    <h2 id="t-contacte">Contacte</h2>
+    <p>Teniu un mur, una reforma o un espai que cal mesurar? Escriviu-nos amb una descripció breu i us respondrem.</p>
+    <a class="correu" href="mailto:correu-del-despatx@exemple.cat">correu-del-despatx@exemple.cat</a>
+    <p>Treballem a Lleida i comarques.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Projecte acadèmic fictici · Informàtica, Grau en Arquitectura Tècnica i Edificació, EPS-UdL, curs 2026-27.
+    <a href="https://github.com/EL_VOSTRE_USUARI/EL_VOSTRE_REPOSITORI">Codi a GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

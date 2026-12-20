@@ -212,7 +212,7 @@
         .card h3 {
             color: var(--color-primary);
             font-size: 1.35rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -266,25 +266,19 @@
             display: block;
         }
 
-        /* Contenidors multimèdia (3D i Gràfic) */
-        .embed-wrapper {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 16:9 */
-            height: 0;
-            overflow: hidden;
+        /* Targeta destacada per al Model 3D Sketchfab */
+        .model-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #e6edf3 100%);
+            border: 1px solid rgba(51, 107, 145, 0.2);
             border-radius: 8px;
-            background-color: #dce4ea;
+            padding: 2rem;
+            text-align: center;
             margin-top: 1rem;
         }
 
-        .embed-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
+        .model-box p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.25rem;
         }
 
         .chart-wrapper {
@@ -340,9 +334,17 @@
 
         .gallery-caption {
             padding: 0.9rem 1rem;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--color-primary);
-            font-weight: 500;
+            font-weight: 600;
+        }
+
+        .gallery-caption span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            font-weight: 400;
+            margin-top: 0.15rem;
         }
 
         /* Peu de pàgina / Contacte */
@@ -476,16 +478,9 @@
         <div class="card">
             <h3>Model 3D Interactiu (Exterior)</h3>
             <p>Explora el model tridimensional interactiu generat per a l'encàrrec exterior.</p>
-            <div class="embed-wrapper">
-                <!-- Substitueix l'URL de src per l'enllaç "Embed" exacte del teu model de Sketchfab -->
-                <iframe title="Model Arch Studio - Exterior"
-                        frameborder="0"
-                        allowfullscreen
-                        mozallowfullscreen="true"
-                        webkitallowfullscreen="true"
-                        allow="autoplay; fullscreen; xr-spatial-tracking"
-                        src="https://sketchfab.com/models/EL_TEU_ID_EXTERIOR/embed">
-                </iframe>
+            <div class="model-box">
+                <p>Visualitza i gira el model 3D directament a la plataforma Sketchfab.</p>
+                <a href="https://skfb.ly/pR97r" target="_blank" class="btn btn-accent">🧊 Obrir Model 3D Exterior a Sketchfab</a>
             </div>
         </div>
 
@@ -494,9 +489,9 @@
             <h3>Documentació i Càlculs (Google Colab)</h3>
             <p>Accés directe als quaderns interactius de càlcul, anàlisi de dades i estudi econòmic (TCO) desenvolupats per a aquest projecte:</p>
             <div class="links-grid">
-                <a href="ENLLAC_COLAB_ENCARREC_EXTERIOR" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Exterior</a>
-                <a href="ENLLAC_COLAB_TCO" target="_blank" class="btn btn-outline">💰 Colab Estudi TCO</a>
-                <a href="ENLLAC_COLAB_ANALISI_DADES" target="_blank" class="btn btn-outline">📊 Colab Anàlisi de Dades</a>
+                <a href="https://colab.research.google.com/drive/19ZBexLjUzhDhIf6NOZqhVm4qWHRh25zK?usp=sharing" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Exterior</a>
+                <a href="https://colab.research.google.com/drive/1lBQO5V8C34YX7l58cAAvekjyRDSKNMAO?usp=sharing" target="_blank" class="btn btn-outline">💰 Colab Estudi TCO</a>
+                <a href="https://colab.research.google.com/drive/1GMEVyNWP12Ijr_a1qkOJM3qBpnnvq-VT?usp=sharing" target="_blank" class="btn btn-outline">📊 Colab Anàlisi de Dades Exterior</a>
             </div>
         </div>
 
@@ -520,41 +515,42 @@
         <!-- Model 3D Sketchfab Interior -->
         <div class="card">
             <h3>Model 3D Interactiu (Interior)</h3>
-            <p>Visualitza l'espai interior en 3D directament des del navegador.</p>
-            <div class="embed-wrapper">
-                <!-- Substitueix l'URL de src per l'enllaç "Embed" exacte del teu model interior de Sketchfab -->
-                <iframe title="Model Arch Studio - Interior"
-                        frameborder="0"
-                        allowfullscreen
-                        mozallowfullscreen="true"
-                        webkitallowfullscreen="true"
-                        allow="autoplay; fullscreen; xr-spatial-tracking"
-                        src="https://sketchfab.com/models/EL_TEU_ID_INTERIOR/embed">
-                </iframe>
+            <p>Visualitza l'espai interior en 3D i consulta el quadern de càlcul associat.</p>
+            <div class="model-box">
+                <p>Obre l'escena interior interactiva directament a Sketchfab.</p>
+                <a href="https://skfb.ly/pRADn" target="_blank" class="btn btn-accent">🧊 Obrir Model 3D Interior a Sketchfab</a>
             </div>
 
             <div class="links-grid">
-                <a href="ENLLAC_COLAB_ENCARREC_INTERIOR" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Interior</a>
+                <a href="https://colab.research.google.com/drive/1JRm0Qt8tOfGA2RVdKRePybIoX-Y4xdCX?usp=sharing" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Interior</a>
             </div>
         </div>
 
         <!-- Galeria d'Imatges IA -->
         <div class="card">
             <h3>Visualitzacions Interiors generades amb IA</h3>
-            <p>Propostes d'ambientació, il·luminació i acabats interiors desenvolupades a partir del model base.</p>
+            <p>Comparativa de tres propostes d'interiorisme desenvolupades a partir de l'espai base:</p>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <!-- Canvia el nom del fitxer pel nom real de la teva imatge -->
-                    <img src="imatge-ia-1.jpg" alt="Proposta interior IA 1">
-                    <div class="gallery-caption">Proposta 1 — Vista principal</div>
+                    <img src="minimalista_2.png" alt="Proposta interior estil minimalista">
+                    <div class="gallery-caption">
+                        Estil Minimalista
+                        <span>Línies pures, tons neutres i màxima lluminositat.</span>
+                    </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="imatge-ia-2.jpg" alt="Proposta interior IA 2">
-                    <div class="gallery-caption">Proposta 2 — Il·luminació i materials</div>
+                    <img src="tradicional_2.png" alt="Proposta interior estil tradicional">
+                    <div class="gallery-caption">
+                        Estil Tradicional
+                        <span>Mobiliari clàssic de fusta fosca, cortinatges i calidesa atemporal.</span>
+                    </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="imatge-ia-3.jpg" alt="Proposta interior IA 3">
-                    <div class="gallery-caption">Proposta 3 — Detall d'espai</div>
+                    <img src="hygge_2.png" alt="Proposta interior estil hygge">
+                    <div class="gallery-caption">
+                        Estil Hygge
+                        <span>Ambient acollidor amb teixits naturals, plantes i tons terra.</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -578,7 +574,7 @@
                 <h4>Xarxes Socials</h4>
                 <a href="#" target="_blank">Instagram: @modelarchstudio</a>
                 <a href="#" target="_blank">LinkedIn: Model Arch Studio</a>
-                <a href="#" target="_blank">Sketchfab: Model Arch Studio</a>
+                <a href="https://skfb.ly/pR97r" target="_blank">Sketchfab: Model Arch Studio</a>
             </div>
         </div>
         <div class="footer-bottom">

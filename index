@@ -1,348 +1,590 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model Arch Studio — Arquitectura Tècnica i 3D</title>
-  <style>
-    :root {
-      /* Ajusta aquests hexadecimals amb el comptagotes del logo si cal */
-      --blau-mari: #1f3344;
-      --blau: #3b637d;
-      --gris: #6e7d8a;
-      --gris-clar: #eef2f5;
-      --blanc: #ffffff;
-      --groc: #d9a441;
-      --text: #1c262f;
-      --vora: #d4dde3;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Arch Studio | Despatx d'Arquitectura Tècnica</title>
+    <link rel="icon" type="image/png" href="logo-4-cercle-blau-grisenc_2.png">
+    <!-- Tipografia moderna i tècnica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #0E2A3F;
+            --color-secondary: #336B91;
+            --color-accent: #F0A500;
+            --color-accent-hover: #d49100;
+            --color-bg-light: #EDF1F4;
+            --color-bg-white: #FFFFFF;
+            --color-text: #1E293B;
+            --color-text-muted: #526375;
+            --border-radius: 10px;
+            --shadow: 0 8px 24px rgba(14, 42, 63, 0.08);
+        }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background: var(--gris-clar);
-      line-height: 1.6;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    header {
-      background: var(--blau-mari);
-      color: var(--blanc);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 3px solid var(--groc);
-    }
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--blanc);
-      font-weight: 700;
-    }
-    .brand img {
-      height: 44px;
-      width: auto;
-      border-radius: 6px;
-      background: var(--blanc);
-      padding: 2px;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-    }
-    nav a {
-      color: var(--blanc);
-      text-decoration: none;
-      font-size: 0.95rem;
-      padding: 0.25rem 0.4rem;
-      border-bottom: 2px solid transparent;
-    }
-    nav a:hover { border-bottom-color: var(--groc); }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem;
-    }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
 
-    .hero {
-      background: var(--blanc);
-      border: 1px solid var(--vora);
-      border-radius: 12px;
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .hero-logo {
-      max-width: 320px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto;
-      display: block;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--blau);
-      color: var(--blanc);
-      font-size: 0.8rem;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
-    }
-    h1 { margin: 0.25rem 0 0.75rem; color: var(--blau-mari); font-size: clamp(1.75rem, 3vw, 2.5rem); }
-    h2 { color: var(--blau-mari); margin-top: 0; border-left: 4px solid var(--groc); padding-left: 0.75rem; }
-    h3 { color: var(--blau); margin-top: 0; }
+        /* Navegació */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(14, 42, 63, 0.08);
+        }
 
-    section { margin-top: 2.5rem; }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    .grid-serveis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .card {
-      background: var(--blanc);
-      border: 1px solid var(--vora);
-      border-radius: 10px;
-      padding: 1.25rem;
-    }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--color-primary);
+        }
 
-    .projecte {
-      background: var(--blanc);
-      border: 1px solid var(--vora);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .embed-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--blau-mari);
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 1rem 0;
-    }
-    .embed-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .enllacos-colab {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--blau);
-      color: var(--blanc);
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .btn:hover { background: var(--blau-mari); }
-    .btn-accent {
-      background: var(--groc);
-      color: var(--blau-mari);
-    }
+        .brand img {
+            height: 44px;
+            width: 44px;
+            object-fit: contain;
+        }
 
-    .galeria-ia {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .galeria-ia figure {
-      margin: 0;
-      background: var(--gris-clar);
-      border: 1px solid var(--vora);
-      border-radius: 8px;
-      padding: 0.75rem;
-    }
-    .galeria-ia img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 6px;
-      background: var(--gris);
-      display: block;
-    }
+        .brand-text strong {
+            display: block;
+            font-size: 1.15rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
 
-    .equip-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
+        .brand-text span {
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--color-secondary);
+        }
 
-    .contacte-box {
-      background: var(--blanc);
-      border: 1px solid var(--vora);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+        }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--gris);
-      font-size: 0.9rem;
-    }
+        nav a {
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
 
-    @media (min-width: 768px) {
-      .hero { grid-template-columns: 1.3fr 0.7fr; }
-    }
-  </style>
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, #e1e8ed 100%);
+            padding: 4.5rem 1.5rem 5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--color-accent);
+        }
+
+        .hero-logo {
+            max-width: 340px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1.5px solid var(--color-secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-secondary);
+            color: #fff;
+        }
+
+        /* Seccions Generals */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+            border-left: 5px solid var(--color-accent);
+            padding-left: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            font-size: 1.05rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Targeta blanca genèrica */
+        .card {
+            background-color: var(--color-bg-white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(14, 42, 63, 0.05);
+        }
+
+        .card h3 {
+            color: var(--color-primary);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Equip */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--color-bg-white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--color-secondary);
+            transition: transform 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .team-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .team-card h3 {
+            color: var(--color-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            color: var(--color-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        /* Contenidors multimèdia (3D i Gràfic) */
+        .embed-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #dce4ea;
+            margin-top: 1rem;
+        }
+
+        .embed-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 540px;
+            border: 1px solid rgba(14, 42, 63, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 1rem;
+            background: #fff;
+        }
+
+        .chart-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Enllaços de Google Colab */
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        /* Galeria d'imatges IA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            background: var(--color-bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(14, 42, 63, 0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-caption {
+            padding: 0.9rem 1rem;
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        /* Peu de pàgina / Contacte */
+        footer {
+            background-color: var(--color-primary);
+            color: #E2E8F0;
+            padding: 4rem 1.5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-brand img {
+            height: 60px;
+            margin-bottom: 1rem;
+            background: var(--color-bg-light);
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        .footer-col h4 {
+            color: var(--color-accent);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero {
+                padding: 3rem 1.2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#inici">
-        <img src="assets/logo-4-cercle-blau-grisenc.png" alt="Logotip circular Model Arch Studio" />
-        <span>Model Arch Studio</span>
-      </a>
-      <nav aria-label="Navegació principal">
-        <a href="#inici">Inici</a>
-        <a href="#projectes">Projectes</a>
-        <a href="#equip">Equip</a>
-        <a href="#contacte">Contacte</a>
-      </nav>
+
+    <!-- Capçalera -->
+    <header>
+        <div class="nav-container">
+            <a href="#inici" class="brand">
+                <img src="logo-4-cercle-blau-grisenc_2.png" alt="Logo Model Arch Studio">
+                <div class="brand-text">
+                    <strong>Model Arch Studio</strong>
+                    <span>Despatx d'Arquitectura Tècnica</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#equip">Equip</a></li>
+                    <li><a href="#exterior">Encàrrec Exterior</a></li>
+                    <li><a href="#interior">Encàrrec Interior</a></li>
+                    <li><a href="#contacte">Contacte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Portada -->
+    <div id="inici" class="hero">
+        <img src="logo-4-1-blau-grisenc-despatx_2.png" alt="Model Arch Studio Logo Principal" class="hero-logo">
+        <p>Innovació en arquitectura tècnica, modelatge 3D, anàlisi de dades i visualització avançada per a projectes d'edificació i rehabilitació a Lleida.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#exterior" class="btn btn-primary">Veure Encàrrec Exterior</a>
+            <a href="#interior" class="btn btn-accent">Veure Encàrrec Interior</a>
+        </div>
     </div>
-  </header>
 
-  <main class="container">
-    <section id="inici" class="hero">
-      <div>
-        <span class="badge">Lleida · Arquitectura Tècnica i 3D</span>
-        <h1>Model Arch Studio</h1>
-        <p>
-          Despatx d'arquitectura tècnica a Lleida especialitzat en aixecaments fotogramètrics 3D,
-          amidaments fiables i visualització per a particulars i constructores.
-        </p>
-        <div class="grid-serveis">
-          <article class="card">
-            <h3>Elements constructius 3D</h3>
-            <p>Superfície, volum i estimació de costos per a pilars, escales, bancs o fonts.</p>
-          </article>
-          <article class="card">
-            <h3>Espais interiors 3D</h3>
-            <p>Superfície útil de parets i terra i volum per pressupostar reformes.</p>
-          </article>
-          <article class="card">
-            <h3>Pressupostos i amidaments</h3>
-            <p>Càlculs basats en models escalats i validació amb cinta mètrica.</p>
-          </article>
-          <article class="card">
-            <h3>Reformes amb IA</h3>
-            <p>Propostes visuals sobre el model real amb anàlisi de viabilitat i cost.</p>
-          </article>
-        </div>
-      </div>
-      <div>
-        <img class="hero-logo" src="assets/logo-4-1-blau-grisenc-despatx.png" alt="Logotip Model Arch Studio" />
-      </div>
-    </section>
-
-    <section id="projectes">
-      <h2>Projectes</h2>
-
-      <article class="projecte">
-        <h3>Encàrrec exterior: Banc plaça Maria Aurèlia Capmany</h3>
-        <p>
-          Aixecament fotogramètric (180 × 72 × 75 cm) per respondre: <em>quant material hi ha i quant costaria refer-lo o protegir-lo?</em>
-          Volum aproximat de 0,0784 m³ de fusta, substitució estimada en 197,61 € i protecció amb lasur en 32,79 € (només material).
-        </p>
-        <div class="embed-box">
-          <iframe
-            title="Banc de fusta M3 — Model Arch Studio"
-            src="https://sketchfab.com/models/05e0e712b8c44c1eae74a3eaf6deb458/embed"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="enllacos-colab">
-          <a class="btn" href="https://colab.research.google.com/drive/19ZBexLjUzhDhIf6NOZqhVm4qWHRh25zK" target="_blank" rel="noopener">Colab: Encàrrec exterior</a>
-          <a class="btn" href="https://colab.research.google.com/drive/1lBQO5V8C34YX7l58cAAvekjyRDSKNMAO?usp=sharing" target="_blank" rel="noopener">Colab: TCO</a>
-          <a class="btn" href="https://colab.research.google.com/drive/1GMEVyNWP12Ijr_a1qkOJM3qBpnnvq-VT#scrollTo=qa51_wjrjmoT" target="_blank" rel="noopener">Colab: Anàlisi de dades</a>
-          <a class="btn btn-accent" href="m5_grafic1_m3_temps.html" target="_blank" rel="noopener">Gràfic interactiu (M3)</a>
-        </div>
-      </article>
-
-      <article class="projecte">
-        <h3>Encàrrec interior: Saló d'habitatge i propostes amb IA</h3>
-        <p>
-          Model interior (5,50 × 3,50 m; 37,65 m² nets de parets; 19,25 m² de terra) i estimació de pintura de 585,23 € (IVA inclòs).
-        </p>
-        <div class="embed-box">
-          <!-- Substitueix SRC per l'URL d'embed del model interior a Sketchfab -->
-          <iframe title="Model 3D saló interior" src="https://sketchfab.com/models/SUBSTITUEIX_ID_INTERIOR/embed" allowfullscreen></iframe>
-        </div>
-        <div class="enllacos-colab">
-          <a class="btn" href="SUBSTITUEIX_ENLLAC_COLAB_INTERIOR" target="_blank" rel="noopener">Colab: Encàrrec interior</a>
-        </div>
-
-        <div class="galeria-ia">
-          <figure>
-            <img src="assets/ia-minimalista.jpg" alt="Proposta 1: estil minimalista" />
-            <figcaption><strong>Proposta 1 — Minimalista:</strong> ordre visual i mobles blancs senzills.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/ia-tradicional.jpg" alt="Proposta 2: estil tradicional" />
-            <figcaption><strong>Proposta 2 — Tradicional:</strong> fusta i butaques (amb variacions respecte l'original).</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/ia-hygge.jpg" alt="Proposta 3: estil hygge" />
-            <figcaption><strong>Proposta 3 — Hygge:</strong> tons neutres i plantes mantenint l'espai.</figcaption>
-          </figure>
-        </div>
-      </article>
-    </section>
-
+    <!-- Secció Equip -->
     <section id="equip">
-      <h2>Equip</h2>
-      <div class="equip-grid">
-        <article class="card">
-          <h3>Martina Ballesté</h3>
-          <p><strong>Cofundadora i directora de projectes i coordinació tècnica</strong></p>
-          <p>Estudiant del Grau en Arquitectura Tècnica i Edificació (UdL). Planificació, organització i seguiment tècnic dels encàrrecs.</p>
-        </article>
-        <article class="card">
-          <h3>Sheila Santamaria</h3>
-          <p><strong>Cofundadora i directora de gestió i relació amb els clients</strong></p>
-          <p>Estudiant del Grau en Arquitectura Tècnica i Edificació (UdL). Atenció al client, gestió del despatx i coordinació de necessitats.</p>
-        </article>
-      </div>
+        <div class="section-header">
+            <h2>El Nostre Equip</h2>
+            <p>Estudiants del Grau en Arquitectura Tècnica i Edificació a la Universitat de Lleida (UdL).</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">M</div>
+                <h3>Martina</h3>
+                <span class="team-role">Arquitectura Tècnica i Edificació · UdL</span>
+                <p>Especialitzada en aixecament digital, modelatge tridimensional, anàlisi de dades aplicat a l'edificació i optimització de processos constructius.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">S</div>
+                <h3>Sheila</h3>
+                <span class="team-role">Arquitectura Tècnica i Edificació · UdL</span>
+                <p>Enfocada en documentació tècnica, càlcul de costos de cicle de vida (TCO), visualització arquitectònica i integració de noves tecnologies IA.</p>
+            </div>
+        </div>
     </section>
 
-    <section id="contacte" class="contacte-box">
-      <h2>Contacte</h2>
-      <p><strong>Seu:</strong> Lleida</p>
-      <p><strong>Correu:</strong> <a href="mailto:contacte@modelarchstudio.cat">contacte@modelarchstudio.cat</a></p>
-      <p>Afegeix aquí el telèfon o l'enllaç de contacte definitiu del despatx.</p>
-    </section>
-  </main>
+    <!-- Secció Encàrrec Exterior -->
+    <section id="exterior">
+        <div class="section-header">
+            <h2>Encàrrec Exterior</h2>
+            <p>Modelatge 3D de l'envolupant exterior, anàlisi de dades i estudi de Cost Total de Propietat (TCO).</p>
+        </div>
 
-  <footer>
-    Model Arch Studio · Lleida · Pàgina estàtica per a GitHub Pages
-  </footer>
+        <!-- Model 3D Sketchfab Exterior -->
+        <div class="card">
+            <h3>Model 3D Interactiu (Exterior)</h3>
+            <p>Explora el model tridimensional interactiu generat per a l'encàrrec exterior.</p>
+            <div class="embed-wrapper">
+                <!-- Substitueix l'URL de src per l'enllaç "Embed" exacte del teu model de Sketchfab -->
+                <iframe title="Model Arch Studio - Exterior"
+                        frameborder="0"
+                        allowfullscreen
+                        mozallowfullscreen="true"
+                        webkitallowfullscreen="true"
+                        allow="autoplay; fullscreen; xr-spatial-tracking"
+                        src="https://sketchfab.com/models/EL_TEU_ID_EXTERIOR/embed">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Quaderns Google Colab -->
+        <div class="card">
+            <h3>Documentació i Càlculs (Google Colab)</h3>
+            <p>Accés directe als quaderns interactius de càlcul, anàlisi de dades i estudi econòmic (TCO) desenvolupats per a aquest projecte:</p>
+            <div class="links-grid">
+                <a href="ENLLAC_COLAB_ENCARREC_EXTERIOR" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Exterior</a>
+                <a href="ENLLAC_COLAB_TCO" target="_blank" class="btn btn-outline">💰 Colab Estudi TCO</a>
+                <a href="ENLLAC_COLAB_ANALISI_DADES" target="_blank" class="btn btn-outline">📊 Colab Anàlisi de Dades</a>
+            </div>
+        </div>
+
+        <!-- Gràfic Interactiu -->
+        <div class="card">
+            <h3>Anàlisi Temporal i Volumètric</h3>
+            <p>Gràfic interactiu de l'evolució temporal i volumetria (<code>m5_grafic1_m3_temps_2.html</code>):</p>
+            <div class="chart-wrapper">
+                <iframe src="m5_grafic1_m3_temps_2.html" title="Gràfic Interactiu m3 vs Temps"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secció Encàrrec Interior -->
+    <section id="interior">
+        <div class="section-header">
+            <h2>Encàrrec Interior</h2>
+            <p>Aixecament 3D d'espais interiors, documentació tècnica i propostes visualitzades amb Intel·ligència Artificial.</p>
+        </div>
+
+        <!-- Model 3D Sketchfab Interior -->
+        <div class="card">
+            <h3>Model 3D Interactiu (Interior)</h3>
+            <p>Visualitza l'espai interior en 3D directament des del navegador.</p>
+            <div class="embed-wrapper">
+                <!-- Substitueix l'URL de src per l'enllaç "Embed" exacte del teu model interior de Sketchfab -->
+                <iframe title="Model Arch Studio - Interior"
+                        frameborder="0"
+                        allowfullscreen
+                        mozallowfullscreen="true"
+                        webkitallowfullscreen="true"
+                        allow="autoplay; fullscreen; xr-spatial-tracking"
+                        src="https://sketchfab.com/models/EL_TEU_ID_INTERIOR/embed">
+                </iframe>
+            </div>
+
+            <div class="links-grid">
+                <a href="ENLLAC_COLAB_ENCARREC_INTERIOR" target="_blank" class="btn btn-primary">📓 Colab Encàrrec Interior</a>
+            </div>
+        </div>
+
+        <!-- Galeria d'Imatges IA -->
+        <div class="card">
+            <h3>Visualitzacions Interiors generades amb IA</h3>
+            <p>Propostes d'ambientació, il·luminació i acabats interiors desenvolupades a partir del model base.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <!-- Canvia el nom del fitxer pel nom real de la teva imatge -->
+                    <img src="imatge-ia-1.jpg" alt="Proposta interior IA 1">
+                    <div class="gallery-caption">Proposta 1 — Vista principal</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="imatge-ia-2.jpg" alt="Proposta interior IA 2">
+                    <div class="gallery-caption">Proposta 2 — Il·luminació i materials</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="imatge-ia-3.jpg" alt="Proposta interior IA 3">
+                    <div class="gallery-caption">Proposta 3 — Detall d'espai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peu de pàgina / Contacte -->
+    <footer id="contacte">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="logo-4-cercle-blau-grisenc_2.png" alt="Logo circular Model Arch Studio">
+                <h4 style="color: #fff; margin-bottom: 0.4rem;">Model Arch Studio</h4>
+                <p style="font-size: 0.9rem; color: #94A3B8;">Despatx d'Arquitectura Tècnica format per Martina i Sheila. Lleida.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacte</h4>
+                <a href="mailto:hola@modelarchstudio.cat">hola@modelarchstudio.cat</a>
+                <p>+34 973 000 000</p>
+                <p>Campus Cappont, 25001 Lleida</p>
+            </div>
+            <div class="footer-col">
+                <h4>Xarxes Socials</h4>
+                <a href="#" target="_blank">Instagram: @modelarchstudio</a>
+                <a href="#" target="_blank">LinkedIn: Model Arch Studio</a>
+                <a href="#" target="_blank">Sketchfab: Model Arch Studio</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Model Arch Studio — Tots els drets reservats. (Dades de contacte fictícies per a ús acadèmic).
+        </div>
+    </footer>
+
 </body>
 </html>
